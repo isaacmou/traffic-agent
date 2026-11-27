@@ -8,6 +8,10 @@ COPY ui/agentverse /app/agentverse
 COPY ui/common /app/common
 # docs pages linked from the header's Docs menu
 COPY ui/docs /app/docs
+# results charts/helpers imported by playground run-analysis.js (without these, app.js fails to load)
+COPY ui/results /app/results
+# public fixtures/summary used by demo mode and results pages
+COPY ui/data /app/data
 
 RUN echo '<!DOCTYPE html>\n\
 <html lang="en">\n\

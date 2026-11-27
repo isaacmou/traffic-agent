@@ -742,10 +742,16 @@ class AgentVerseApp {
   }
 }
 
-// Initialize app when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
+// Initialize app when DOM is ready (modules can finish after DOMContentLoaded)
+function bootAgentVerse() {
+  if (window.agentverse) return;
   window.agentverse = new AgentVerseApp();
-});
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootAgentVerse);
+} else {
+  bootAgentVerse();
+}
 
 // Export for inline onclick handlers
 export { AgentVerseApp };
